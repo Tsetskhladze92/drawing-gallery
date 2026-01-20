@@ -1,0 +1,137 @@
+.drawing-detail-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 15px;
+    font-family: sans-serif;
+    color: rgba(87, 1, 167, 1)
+}
+
+.main-photo {
+    width: 100%;
+    max-width: 700px;
+    height: 800px;
+    margin: 30px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+}
+.main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.drawing-info h2 {
+    font-size: 28px;
+    color: rgba(102, 0, 255, 1);
+}
+
+.author-actions {
+    margin: 20px 0;
+    display: flex;
+    gap: 15px;
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 10px 16px;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.edit-btn {
+    background-color: #6607ffff;
+    color: white;
+}
+
+.edit-btn:hover {
+    background-color: #4f00ceff;
+}
+
+.delete-btn {
+    background-color: #6607ffff;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #4f00ceff;
+}
+
+
+.reiting-div{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10PX;
+}
+
+.rating-badge {
+    padding: 10px 10px;
+    background-color: #6f00ffff;
+    color: white;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.no-rating-badge {
+    color: rgb(206, 186, 225);
+}
+
+.rating-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#id_score {
+    display: flex;
+    list-style: none;
+}
+
+.user-rating-form button {
+    padding: 10px 20px;
+    background-color: #6f00ffff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.user-rating-form button:hover {
+    background-color: #5802caff;
+}
+
+
+.swiper {
+    width: 100%;
+    max-width: 700px;
+    height: 550px;
+    margin: 30px auto;
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(68, 0, 213, 0.22);
+}
+
+.swiper-slide {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+

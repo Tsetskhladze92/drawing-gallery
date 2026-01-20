@@ -1,0 +1,95 @@
+h2 {
+  color: rgb(132, 0, 255);
+  font-size: 35px;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-form {
+  max-width: 700px;
+  padding: 30px;
+}
+
+.card, .card-img {
+  background-color: white;
+  border: 2px solid blueviolet;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 10px rgba(138, 43, 226, 0.1);
+}
+
+.fields {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  color: blueviolet;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="file"],
+input[type="password"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 0;
+  border: 1px solid #d3c3e6;
+  border-radius: 5px;
+  transition: border-color 0.3s ease-in-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: blueviolet;
+  box-shadow: 0 0 5px rgba(138, 43, 226, 0.4);
+}
+
+ 
+.card-img img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid blueviolet;
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+.btn {
+  background-color: blueviolet;
+  color: white;
+  padding: 10px 0;
+  width: 100%;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgb(111, 3, 189);
+}
+
+.error-message {
+  color: #e63946;
+  font-size: 0.875em;
+  margin-top: 4px;
+}
+
+.form-text.text-muted {
+  font-size: 0.85em;
+  color: #c0acd3ff;
+}
+ 

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/gallery/drawing_edit.css' %}">
+    {% endblock extra_css %}
+    <title>Drawings</title>
+</head>
+<body>
+    {% block content %}
+
+    <form method="post" enctype="multipart/form-data" class="edit-drawing-form">
+        {% csrf_token %}
+
+        <h2>Edit Drawing</h2> 
+        <div class="form-fields">
+            {{ form.as_p }}
+        </div>
+
+        <div class="upload-section">
+            <p class="upload-subtitle">Upload new photos to add to the gallery:</p>
+        
+            <input type="file" name="extra_images">
+            <input type="file" name="extra_images">
+            <input type="file" name="extra_images">
+        </div>
+
+        <button type="submit" class="submit-btn">Save</button>
+    </form>
+
+    {% if extra_images %}
+        <div class="existing-images">
+            {% for image_obj in extra_images %}
+                <div class="image-block">
+                    <img src="{{ image_obj.image.url }}" alt="">
+
+                    <form method="post" action="{% url 'drawing_image_delete' pk=image_obj.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No additional photos available</p>
+    {% endif %}
+    
+
+    {% endblock content %}
+</body>
+</html>

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/gallery/drawing_detail.css' %}">
+    {% endblock extra_css %}
+    <title>Document</title>
+</head>
+<body>
+  
+    {% block content %}
+
+    <div class="drawing-detail-container">
+       
+        {% if drawing.image %}
+            <diV class="main-photo">
+                <img src="{{ drawing.image.url }}" alt="{{ drawing.title }}">
+            </diV>
+        {% endif %}
+
+
+        <div class="drawing-info-cont">
+            <div class="drawing-info">
+                <p><strong>Author:</strong> {{ drawing.author.username }}</p>
+                <p><strong>Date:</strong> {{ drawing.created_at|date:"Y/m/d" }}</p> 
+                <h2>{{ drawing.title }}</h2>
+                <p>{{ drawing.description }}</p>
+            </div>
+
+            {% if user.is_authenticated and user == drawing.author %}
+                <a href="{% url 'drawing_edit' pk=drawing.pk %}" class="edit-btn">Edit</a>
+                <a href="{% url 'drawing_delete' pk=drawing.pk %}" class="delete-btn">Delete</a>
+            {% endif %}
+
+            <div class="reiting-div">
+                <div class="rating-info">
+                {% if average_rating %}
+                    <span class="rating-badge">⭐ {{ average_rating|floatformat:1 }} / 5</span>
+                {% else %}
+                    <span class="no-rating-badge">Unrated</span>
+                {% endif %}
+           </div>
+
+            <div class="user-rating-form">
+                {% if user.is_authenticated %}
+                <form action="{% url 'rating_add' drawing.pk %}" method="post" class="rating-form">
+                    {% csrf_token %}
+                    {{ rating_form.score }}
+                    <div class="rating-btn">
+                        <button type="submit">{% if user_rated %}Change{% else %}Rating{% endif %}</button>
+                    </div>
+                </form>
+                {% else %}
+                    <p>Please <a href="{% url 'login' %}">log in </a>to rate.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    
+    <h3>Additional Images / Gallery</h3>
+    {% if extra_images %}
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+        <div class="swiper">
+            <div class="swiper-wrapper">
+                {% for image_obj in extra_images %}
+                    <div class="swiper-slide">
+                        <img src="{{ image_obj.image.url }}" alt="Extra image">
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>const swiper = new Swiper('.swiper', {loop: true,
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+        pagination: {el: '.swiper-pagination',clickable: true,},});
+     </script>
+    {% else %}
+        <p>No additional photos available.</p>
+    {% endif %}
+
+ </div>
+    
+    {% endblock content %}
+</body>
+</html>

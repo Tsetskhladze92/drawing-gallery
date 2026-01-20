@@ -1,0 +1,100 @@
+.edit-drawing-form {
+    width: 100%;
+    max-width: 65%;
+    margin: 0 auto 40px auto;
+    padding: 20px;
+    background: #f9f9f9ff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgb(58, 0, 112);
+    margin-top: 50px;
+}
+
+.edit-drawing-form h2 {
+    text-align: center;
+    color: #5d00ffff;
+}
+
+.form-fields input,
+.form-fields textarea {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 16;
+    border: 1px solid #d5c3f8ff;
+    border-radius: 10px;
+    color: rgb(83, 0, 160);
+    outline: none;
+}
+
+.form-fields label {
+    color: rgb(90, 0, 173);
+}
+
+.upload-subtitle {
+    font-size: 0.95em;
+    color: #c0ace7ff;
+}
+
+.upload-section input[type="file"] {
+    display: block;
+    margin-bottom: 10px;
+    color: rgb(183, 138, 224);
+    
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    background-color: rgb(119, 43, 226);
+    color: white;
+    font-size: 1em;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    background-color: rgba(94, 10, 203, 1);
+    transition: 0.2s;
+}
+
+.existing-images {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.image-block {
+    width: 200px;
+    text-align: center;
+}
+
+.image-block img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.delete-btn {
+    background-color: #8e00f3ff;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;   
+    font-weight: bold;
+}
+
+.delete-btn:hover {
+    background-color: #4100b0ff;
+}
+
+.no-images {
+    color: #cfbcfbff;
+    font-style: italic;
+    margin-top: 10px;
+}

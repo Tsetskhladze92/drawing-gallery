@@ -1,0 +1,46 @@
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  font-family: sans-serif;
+  color: #300078ff;
+}
+
+.card {
+  background-color: #f9f3ff;
+  border-left: 5px solid blueviolet;
+  border-radius: 10px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(138, 43, 226, 0.1);
+}
+
+.card h4 {
+  color: #5e2b9c;
+  margin-bottom: 20px;
+}
+
+.card p {
+  margin-bottom: 10
+}
+
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid blueviolet;
+  display: block;
+  margin: 0 auto 10px auto;
+}
+
+.prof-redact-link {
+  color: rgb(132, 0, 255);
+
+}
+
+.prof-redact-link:hover {
+  text-decoration: underline;
+}
+
+.message-alert {
+  color: blueviolet;
+}

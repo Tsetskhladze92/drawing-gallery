@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/gallery/drawing_list.css' %}">
+    {% endblock extra_css %}
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+
+    <h1>All Drawings!</h1>
+     <form method="get" class="search-form">
+        {{ filter_form.as_p }}
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+   
+
+    <div class="container">
+
+    {% if drawings %}
+    <div class="list-cont">
+        {% for drawing in drawings %}
+            <div class="">
+                <div>
+                    <a href="{% url 'drawing_detail' pk=drawing.pk %}">
+                        <img src="{{ drawing.image.url }}" class="card-img">
+                    </a>
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="{% url 'drawing_detail' pk=drawing.pk %}">
+                                {{ drawing.title }}
+                            </a>
+                        </h5>
+
+                        <p class="card-text">
+                            <span>Author: {{ drawing.author.username }}</span>
+                            <span>Date: {{ drawing.created_at|date:"Y/m/d" }}</span>
+                        </p>
+
+                        <div class="rating-info">
+                            {% if drawing.avg_rating %}
+                                <span class="badge bg-primary">
+                                    ⭐ {{ drawing.avg_rating|floatformat:1 }} / 5    
+                                </span>
+                            {% else %}
+                                <span class="badge">Unrated</span>
+                            {% endif %}
+                        </div>
+
+                        {% if user.is_authenticated and user == drawing.author %}
+                            <a href="{% url 'drawing_edit' pk=drawing.pk %}" class="link-redact">Edit</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    {% if no_results %}
+        <div class="alert alert-warning">
+            <strong>User "{{ author_username }}" was not found or has no drawings.</strong>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            No drawings have been added yet.
+        </div>
+    {% endif %}
+{% endif %}
+           
+  
+    {% if is_paginated %}
+    <div class="paginated-div">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}
+                    {% if query_params %}&{{ query_params }}{% endif %}">
+                        &laquo;
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&laquo;</span>
+                </li>
+            {% endif %}
+
+            {% for i in page_obj.paginator.page_range %}
+                {% if page_obj.number == i %}
+                    <li class="page-item active"><span class="page-link">{{ i }}</span></li>
+                {% elif i > page_obj.number|add:'-2' and i < page_obj.number|add:'2' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ i }}{% if query_params %}&{{ query_params }}{% endif %}">{{ i }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}
+                    {% if query_params %}&{{ query_params }}{% endif %}">
+                        &raquo;
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">&raquo;</span>
+                </li>
+            {% endif %}
+        </ul>
+    </div>
+    {% endif %}   
+    </div>
+
+
+
+{% endblock content %}
+    
+</body>
+</html>

@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Drawing Project{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}
+    {% endblock extra_css %}
+</head>
+<body>
+    <div class="wrapper">
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <a href="{% url 'drawing_list' %}" class="nav-links {% if request.resolver_match.url_name == 'drawing_list' %}active{% endif %}">DRAWINGS</a>
+                {% if user.is_authenticated %}
+                    
+                    <li><a href="{% url 'drawing_create' %}" class="{% if request.resolver_match.url_name == 'drawing_create' %}active{% endif %}">ADD DRAWINGS</a></li>
+                    <li><a href="{% url 'profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}active{% endif %}">PROFILE</a></li>  
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <li class="">Welcome, <strong>{{ user.username }}</strong></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                               <button type="submit" class="logout">
+                                   LOGOUT
+                               </button>
+                       </form>
+                   </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}" class="{% if request.resolver_match.url_name == 'login' %}active{% endif %}">LOG IN</a></li>
+                    <li><a href="{% url 'register' %}" class="{% if request.resolver_match.url_name == 'register' %}active{% endif %}">REGISTER</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </div>
+    
+
+    <footer class="site-footer">
+        <p>© 2025 DRAWINGS</p>
+    </footer>
+
+    </div>
+</body>
+</html>

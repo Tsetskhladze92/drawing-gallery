@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/gallery/drawing_add.css' %}">
+    {% endblock extra_css %}
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+    
+
+    <h1>Add a Drawing</h1>
+    <div class="">
+
+    <form class="add-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+            <label for="{{ form.title.id_for_label }}">Title:</label>
+                {{ form.title }}
+   
+            <label for="{{ form.description.id_for_label }}">Description:</label>
+                {{ form.description}}
+
+            <label for="{{ form.image.id_for_label }}">Main Image:</label>
+                {{ form.image }}
+
+            <label>Additional photos (max. 3):</label>
+            <input type="file" name="extra_images" multiple>
+            <input type="file" name="extra_images" multiple>
+            <input type="file" name="extra_images" multiple>
+               {{ form.non_field_errors }}
+               <button type="submit" class="add-btn">Save</button>
+    </form>
+    </div>
+    
+  
+
+
+    {% endblock %}
+</body>
+</html>

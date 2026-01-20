@@ -1,0 +1,57 @@
+.delete-drawing-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #cdacfbff;
+    border: 1px solid #d8c6f5ff;
+    border-radius: 10px;
+}
+
+.delete-drawing-container h2 {
+    text-align: center;
+    color: #6f00ffff;
+}
+
+.delete-warning {
+    background-color: #b996fbff;
+    color: #4000a1ff;
+    border: 1px solid #dac6f5ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.delete-form {
+    text-align: center;
+}
+
+.delete-btn {
+    background-color: #6607ffff;
+    color: white;
+    padding: 10px 25px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 15px;
+    transition: background-color 0.3s;
+}
+
+.delete-btn:hover {
+    background-color:  #4f00ceff;
+}
+
+.cancel-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1em;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #6200ffff;
+    transition: background-color 0.3s;
+}
+
+.cancel-link:hover {
+    background-color: #4900c7ff;
+}

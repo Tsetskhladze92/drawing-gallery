@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/accounts/profile.css' %}">
+    {% endblock extra_css %}
+    <title>Document</title>
+</head>
+<body>
+    {% block content %}
+    
+    <div class="container">
+    <div class="card">
+        <img class="profile-pic" src="{{ user.profile.image.url }}">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Not specified" }}</p>
+        <p><strong>Last login:</strong> {{ user.last_login|date:"Y-m-d H:i" }}</p>
+        <p><strong>Joined:</strong> {{ user.date_joined|date:"Y-m-d" }}</p>
+
+        <a class="prof-redact-link" href="{% url 'profile_edit' %}">Edit Profile</a>
+    </div>
+    </div>
+    
+
+
+    {% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+h1 {
+  text-align: center;
+  font-size: 55px;
+  color: rgb(132, 0, 255);
+}
+
+.add-form {
+  max-width: 600px;
+  margin: 40px auto;
+  background-color: #f4eaffff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(138, 43, 226, 0.1);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: blueviolet;
+}
+
+input[type="text"],
+textarea,
+input[type="file"],
+select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #d1b3ff;
+  border-radius: 10px;
+  font-size: 1em;
+  box-sizing: border-box;
+  outline: none;
+  color: rgb(73, 0, 142);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="file"] {
+  background-color: white;
+}
+
+.add-btn[type="submit"] {
+  background-color: blueviolet;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  
+}
+
+.add-btn[type="submit"]:hover {
+  background-color: #5e2b9c !important;
+}
+
+form br {
+  display: none;
+}
+
